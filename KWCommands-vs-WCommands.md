@@ -38,7 +38,7 @@ Information API is almost the same as of **WCommands**.
 
 For **Information API**, the change was the name of class that manages information, from `InformationRegister` (**WCommands**) to `InformationManager` (**KWCommands**).
 
-For **Requirement API**, the change was bigger, now we have a `Requirement`, that specifies the subject information id (`Information.Id`), required value and a `RequirementTester` that determines if the `subject` matches the requirement. Read more [here](https://github.com/JonathanxD/KWCommands/wiki/Information_and_Requirements).
+For **Requirement API**, the change was bigger, now we have a `Requirement`, that specifies the subject information id (`Information.Id`), required value and a `RequirementTester` that determines if the `subject` matches the requirement. Read more [here](https://github.com/JonathanxD/KWCommands/wiki/Information-and-Requirements).
 
 ## Command Manager and Command Processor
 
