@@ -30,6 +30,7 @@ The Reflection API was improved:
 - Reflection processor is a helper class (in **WCommands** it is a command manager).
 - Common Command Processor is less subject to bugs (First version is more stable than **WCommands** version) (I've too much bugs with **WCommands** parser and processor).
 - No more 'Command Error Handling Helper'. Handle errors yourself. The **WCommands** error handler is very bugged, sometimes fails to handle errors, throw same exception two times and is useless. If a error occurs during command parsing or processing, entirely process will be stopped (this does not happens in **WCommands**, and is in mostly cases a bad behavior).
+- Custom argument parser does not require a bunch of classes to be created to achieve the translation.
 
 ## Requirement and Information
 
