@@ -1,3 +1,7 @@
+# Repo
+
+[jitpack](https://jitpack.io/#JonathanxD/KWCommands)
+
 # Basic classes
 
 ## Command manager
