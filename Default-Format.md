@@ -10,7 +10,7 @@ Default format of KWCommands. This format may change between versions, we will k
 | arguments    | object[]  | Arguments of command (see below)      |
 | requirements | object[]  | Requirements of command (see below)   |
 | requiredInfo | object[]  | Required information ids (see below)  |
-| handler      | string    | Qualified name of command handler¹     |
+| handler¹     | string    | Qualified name of command handler      |
 | subcommands  | object[]  | Sub commands (this format)            |
 
 ## Arguments
@@ -22,10 +22,10 @@ Default format of KWCommands. This format may change between versions, we will k
 | optional        | boolean   | Whether the argument is optional or not                    |
 | requirements    | object[]  | Argument requirements (see below)                          |
 | requiredInfo    | object[]  | Required information ids (see below)                       |
-| validator       | string    | Qualified name of validator of argument input¹              |
-| transformer     | string    | Qualified name of transformer of argument input to object¹  |
-| possibilities   | string    | Qualified name of possibilities function of argument input¹ |
-| handler         | string    | Qualified name of handler of argument value¹                |
+| validator¹      | string    | Qualified name of validator of argument input               |
+| transformer¹    | string    | Qualified name of transformer of argument input to object   |
+| possibilities¹  | string    | Qualified name of possibilities function of argument input  |
+| handler¹        | string    | Qualified name of handler of argument value                 |
 
 
 ## Requirements
@@ -41,7 +41,7 @@ Default format of KWCommands. This format may change between versions, we will k
 | Key             | Data type | Description                                                |
 | --------------- | --------- | ---------------------------------------------------------- |
 | tags            | string[]  | Tags used to identify information                          |
-| type            | string    | Qualified name of information id¹                           |
+| type¹           | string    | Qualified name of information id                            |
 
 ## Ref
 
