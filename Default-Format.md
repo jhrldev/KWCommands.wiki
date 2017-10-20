@@ -1,5 +1,3 @@
-
-***
 Default format of KWCommands. This format may change between versions, we will keep a changelog here.
 
 ## Commands
@@ -35,7 +33,6 @@ Default format of KWCommands. This format may change between versions, we will k
 | Key             | Data type | Description                                                |
 | --------------- | --------- | ---------------------------------------------------------- |
 | info            | object    | Required information id (see below)                        |
-| infoType        | string    | Qualified name of information type (issue #4)               |
 | tester¹         | string    | Qualified name of requirements tester                       |
 | data            | string    | Required data                                              |
 
@@ -44,11 +41,11 @@ Default format of KWCommands. This format may change between versions, we will k
 | Key             | Data type | Description                                                |
 | --------------- | --------- | ---------------------------------------------------------- |
 | tags            | string[]  | Tags used to identify information                          |
-| id              | string    | Qualified name of information id¹                           |
+| type            | string    | Qualified name of information id¹                           |
 
 ## Ref
 
-`¹` - Qualified names are resolved to class, using `ClassResolver`, or `ClassLoader` if the first fails.
+`¹` - Qualified names are resolved to class, using `TypeResolver`.
 `?` - Optional
 
 ## Example
@@ -71,7 +68,7 @@ Default format of KWCommands. This format may change between versions, we will k
   ],
   "requiredInfo": [
     {
-      "tags": ["player"], "id": "my.test.Player"
+      "tags": ["player"], "type": "my.test.Player"
     }
   ]
 }
