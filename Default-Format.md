@@ -36,6 +36,13 @@ Default format of KWCommands. This format may change between versions, we will k
 | tester¹         | string    | Qualified name of requirements tester                       |
 | data            | string    | Required data                                              |
 
+## Required information
+
+| Key             | Data type | Description                                                |
+| --------------- | --------- | ---------------------------------------------------------- |
+| id              | object    | Information id (see below)                                 |
+| useProviders?   | boolean   | Whether provided information satisfies this requirement     |
+
 ## Information id
 
 | Key             | Data type | Description                                                |
@@ -68,7 +75,7 @@ Default format of KWCommands. This format may change between versions, we will k
   ],
   "requiredInfo": [
     {
-      "tags": ["player"], "type": "my.test.Player"
+      "id": { "tags": ["player"], "type": "my.test.Player" }
     }
   ]
 }
