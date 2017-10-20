@@ -1,3 +1,5 @@
+
+***
 Default format of KWCommands. This format may change between versions, we will keep a changelog here.
 
 ## Commands
@@ -46,8 +48,8 @@ Default format of KWCommands. This format may change between versions, we will k
 
 ## Ref
 
-¹ - Qualified names are resolved to class, using `ClassResolver`, or `ClassLoader` if the first fails.
-? - Optional
+`¹` - Qualified names are resolved to class, using `ClassResolver`, or `ClassLoader` if the first fails.
+`?` - Optional
 
 ## Example
 
