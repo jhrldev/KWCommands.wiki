@@ -17,6 +17,7 @@ Default format of KWCommands. This format may change between versions, we will k
 
 | Key             | Data type | Description                                                |
 | --------------- | --------- | ---------------------------------------------------------- |
+| type¹           | string    | Qualified name of argument type                             |
 | id              | string    | Argument identification                                     |
 | name?           | string    | Argument name (set to id if not specified)                  |
 | optional?       | boolean   | Whether the argument is optional or not (default: false)   |
