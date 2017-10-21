@@ -52,8 +52,8 @@ Default format of KWCommands. This format may change between versions, we will k
 
 ## Ref
 
-`¹` - Qualified names are resolved to class, using `TypeResolver`.
-`?` - Optional
+- `¹` - Qualified names are resolved to class, using `TypeResolver`.
+- `?` - Optional
 
 ## Example
 
