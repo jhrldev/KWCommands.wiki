@@ -65,11 +65,11 @@ Default format of KWCommands. This format may change between versions, we will k
   "handler": "my.test.RegisterCommandHandler",
   "arguments": [
     {
-      "name": "name",
+      "id": "name",
       "type": "String"
     },
     {
-      "name": "email",
+      "id": "email",
       "type": "String",
       "validator": "my.test.EmailValidator"
     }
@@ -77,6 +77,13 @@ Default format of KWCommands. This format may change between versions, we will k
   "requiredInfo": [
     {
       "id": { "tags": ["player"], "type": "my.test.Player" }
+    }
+  ],
+  "requirements": [
+    {
+      "id": { "tags": ["player"], "type": "my.test.Player" },
+      "tester": "my.test.ReqTester",
+      "data": "perm.register"
     }
   ]
 }
