@@ -19,7 +19,7 @@ Default format of KWCommands. This format may change between versions, we will k
 | --------------- | --------- | ---------------------------------------------------------- |
 | id              | string    | Argument identification                                     |
 | name?           | string    | Argument name (set to id if not specified)                  |
-| optional        | boolean   | Whether the argument is optional or not                    |
+| optional?       | boolean   | Whether the argument is optional or not (default: false)   |
 | requirements    | object[]  | Argument requirements (see below)                          |
 | requiredInfo    | object[]  | Required information ids (see below)                       |
 | validator¹      | string    | Qualified name of validator of argument input               |
