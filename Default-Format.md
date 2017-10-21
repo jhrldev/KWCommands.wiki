@@ -6,12 +6,12 @@ Default format of KWCommands. This format may change between versions, we will k
 | ------------ | --------- | ------------------------------------- |
 | name         | string    | Name of the command                   |
 | description  | string    | Description of command (what it does) |
-| alias        | string[]  | Aliases to command                    |
-| arguments    | object[]  | Arguments of command (see below)      |
-| requirements | object[]  | Requirements of command (see below)   |
-| requiredInfo | object[]  | Required information ids (see below)  |
-| handler¹     | string    | Qualified name of command handler      |
-| subcommands  | object[]  | Sub commands (this format)            |
+| alias?       | string[]  | Aliases to command                    |
+| arguments?   | object[]  | Arguments of command (see below)      |
+| requirements?| object[]  | Requirements of command (see below)   |
+| requiredInfo?| object[]  | Required information ids (see below)  |
+| handler?¹    | string    | Qualified name of command handler      |
+| subcommands? | object[]  | Sub commands (this format)            |
 
 ## Arguments
 
@@ -20,12 +20,12 @@ Default format of KWCommands. This format may change between versions, we will k
 | id              | string    | Argument identification                                     |
 | name?           | string    | Argument name (set to id if not specified)                  |
 | optional?       | boolean   | Whether the argument is optional or not (default: false)   |
-| requirements    | object[]  | Argument requirements (see below)                          |
-| requiredInfo    | object[]  | Required information ids (see below)                       |
-| validator¹      | string    | Qualified name of validator of argument input               |
-| transformer¹    | string    | Qualified name of transformer of argument input to object   |
-| possibilities¹  | string    | Qualified name of possibilities function of argument input  |
-| handler¹        | string    | Qualified name of handler of argument value                 |
+| requirements?   | object[]  | Argument requirements (see below)                          |
+| requiredInfo?   | object[]  | Required information ids (see below)                       |
+| validator?¹     | string    | Qualified name of validator of argument input               |
+| transformer?¹   | string    | Qualified name of transformer of argument input to object   |
+| possibilities?¹ | string    | Qualified name of possibilities function of argument input  |
+| handler?¹       | string    | Qualified name of handler of argument value                 |
 
 
 ## Requirements
