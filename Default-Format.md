@@ -11,7 +11,7 @@ Default format of KWCommands. This format may change between versions, we will k
 | requirements?| object[]              | Requirements of command (see below)                 |
 | requiredInfo?| object[]              | Required information ids (see below)                |
 | handler?¹    | string                | Qualified name of command handler                    |
-| subcommands? | object[] or string[]  | Sub commands (this format) (string[] since 1.0.4)   |
+| subcommands? | object[] or string[]  | Sub commands, either this format or resources (since 1.0.4) |
 
 ## Arguments
 
