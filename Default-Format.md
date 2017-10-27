@@ -2,16 +2,16 @@ Default format of KWCommands. This format may change between versions, we will k
 
 ## Commands
 
-| Key          | Data type | Description                           |
-| ------------ | --------- | ------------------------------------- |
-| name         | string    | Name of the command                   |
-| description  | string    | Description of command (what it does) |
-| alias?       | string[]  | Aliases to command                    |
-| arguments?   | object[]  | Arguments of command (see below)      |
-| requirements?| object[]  | Requirements of command (see below)   |
-| requiredInfo?| object[]  | Required information ids (see below)  |
-| handler?¹    | string    | Qualified name of command handler      |
-| subcommands? | object[]  | Sub commands (this format)            |
+| Key          | Data type          | Description                                         |
+| ------------ | ------------------ | --------------------------------------------------- |
+| name         | string             | Name of the command                                 |
+| description  | string             | Description of command (what it does)               |
+| alias?       | string[]           | Aliases to command                                  |
+| arguments?   | object[]           | Arguments of command (see below)                    |
+| requirements?| object[]           | Requirements of command (see below)                 |
+| requiredInfo?| object[]           | Required information ids (see below)                |
+| handler?¹    | string             | Qualified name of command handler                    |
+| subcommands? | object[]|string[]  | Sub commands (this format) (string[] since 1.0.4)   |
 
 ## Arguments
 
