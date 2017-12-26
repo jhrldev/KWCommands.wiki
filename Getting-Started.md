@@ -68,7 +68,7 @@ Where the first argument is the command string list, and the second argument is 
 Handle processed command instances and dispatch them to `handlers` and `processors`. Also checks requirements.
 
 ```java
-processor.handle(process, InformationManagerVoid.INSTANCE);
+processor.handle(process, InformationProvidersVoid.INSTANCE);
 ```
 
 Where first argument is the list of processed commands, and the second argument is the information manager, atm we will use a void manager (a manager that does literally nothing).

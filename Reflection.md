@@ -13,12 +13,12 @@ public void foo() {
 
     reflection.registerCommands(reflection.fromClass(Play.class, f, this), this);
 
-    InformationManager informationManager = new InformationManagerImpl();
+    InformationProviders informationProviders = new InformationProvidersImpl();
 
-    informationManager.registerInformation(SPEAKER_INFO_ID, (Speaker) System.out::println,
+    informationProviders.registerInformation(SPEAKER_INFO_ID, (Speaker) System.out::println,
             TypeInfo.of(Speaker.class), null);
 
-    processor.handle(processor.process(Collections3.listOf("play", "a", "c"), this), informationManager);
+    processor.handle(processor.process(Collections3.listOf("play", "a", "c"), this), informationProviders);
 }
 
 

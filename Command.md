@@ -6,7 +6,7 @@ Simple command:
 Command command = Command.builder()
         .name(CommandName.name("play"))
         .description("Play a music on instrument")
-        .handler((commandContainer, informationManager, resultHandler) -> {
+        .handler((commandContainer, informationProviders, resultHandler) -> {
                 System.out.println("...");
                 return Unit.INSTANCE;
          })
@@ -20,14 +20,14 @@ CommandProcessor processor = Processors.createCommonProcessor();
 Command command = Command.builder()
         .name(CommandName.name("play"))
         .description("Play a music on instrument")
-        .handler((commandContainer, informationManager, resultHandler) -> {
+        .handler((commandContainer, informationProviders, resultHandler) -> {
             System.out.println("...");
             return Unit.INSTANCE;
         })
         .build();
 
 processor.getCommandManager().registerCommand(command, this);
-processor.handle(processor.process(Collections3.listOf("play"), null), InformationManagerVoid.INSTANCE);
+processor.handle(processor.process(Collections3.listOf("play"), null), InformationProvidersVoid.INSTANCE);
 ```
 
 Prints: `...`
@@ -42,7 +42,7 @@ You can also provide aliases for the command through `alias` function.
 Command command = Command.builder()
         .name(CommandName.name("play"))
         .description("Play a music on instrument")
-        .handler((commandContainer, informationManager, resultHandler) -> {
+        .handler((commandContainer, informationProviders, resultHandler) -> {
             System.out.println("...");
             return Unit.INSTANCE;
         })
@@ -51,7 +51,7 @@ Command command = Command.builder()
                 .type(TypeInfo.of(Music.class))
                 .validator(new EnumValidator<>(Music.class))
                 .transformer(new EnumTransformer<>(Music.class))
-                .handler((argumentContainer, commandContainer, informationManager, resultHandler) -> {
+                .handler((argumentContainer, commandContainer, informationProviders, resultHandler) -> {
                     System.out.printf("Playing %s%n", argumentContainer.getValue().name());
                     return Unit.INSTANCE;
                 })
@@ -76,7 +76,7 @@ Playing A
 
 ## Information
 
-Sometimes you need to provide some values to command handlers that may vary on each dispatch, so `InformationManager` provide a way to do that.
+Sometimes you need to provide some values to command handlers that may vary on each dispatch, so `InformationProviders` provide a way to do that.
 
 - Information.Id
   - Identification of information, used to retrieve the information later.
@@ -86,7 +86,7 @@ Sometimes you need to provide some values to command handlers that may vary on e
 ```java
 private static final Information.Id SPEAKER_INFO_ID = new Information.Id(Speaker.class, new String[]{"speaker"});
 
-InformationManager manager = new InformationManagerImpl();
+InformationProviders manager = new InformationProvidersImpl();
 
 manager.<Speaker>registerInformation(SPEAKER_INFO_ID, System.out::println, TypeInfo.of(Speaker.class), null);
 ```
@@ -94,7 +94,7 @@ manager.<Speaker>registerInformation(SPEAKER_INFO_ID, System.out::println, TypeI
 Now we will access the information in listener:
 
 ```java
-Information<Speaker> speakerInfo = informationManager.findOrEmpty(SPEAKER_INFO_ID, TypeInfo.of(Speaker.class));
+Information<Speaker> speakerInfo = informationProviders.findOrEmpty(SPEAKER_INFO_ID, TypeInfo.of(Speaker.class));
 if (!speakerInfo.isEmpty()) {
     speakerInfo.getValue().speak("...");
 }
