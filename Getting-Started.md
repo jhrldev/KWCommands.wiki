@@ -1,74 +1,92 @@
-# Repo
+# Dependency
 
-[jitpack](https://jitpack.io/#JonathanxD/KWCommands)
+KWCommands uses [jitpack.io](https://jitpack.io/#JonathanxD/KWCommands) to provide binary classes, source and javadoc, thanks [jitpack.io](https://jitpack.io/).
 
-# Basic classes
+Adds the [jitpack.io](https://jitpack.io/) as repostory:
 
-## Command manager
-
-Command manager is responsible to manager commands and command owners.
-
-```java
-CommandManager manager = new CommandManagerImpl();
+```
+repositories {
+    maven { url 'https://jitpack.io' }
+}
 ```
 
-###### Registering commands
+And then add `KWCommands` as dependency.
 
-```java
-manager.registerCommand(commandInstance, this);
 ```
-
-###### Un-registering commands
-
-```java
-manager.unregisterCommand(commandInstance, this);
+dependencies {
+    compile 'com.github.JonathanxD:KWCommands:1.2.2-1'
+}
 ```
+Change 1.2.2-1 by the latest non-[dev](https://github.com/JonathanxD/KWCommands/wiki/Dev) version available in [jitpack](https://jitpack.io/#JonathanxD/KWCommands).
 
-###### Un-registering all commands of a owner
+# KWCommands in practice
 
-```java
-manager.unregisterAllCommandsOfOwner(this)
-```
+If you don't care about concepts, go to [KWCommands in practice](https://github.com/JonathanxD/KWCommands/wiki/KWCommands-in-practice) to get things working, this is what you want, right?
 
-###### Arguments
+# KWCommands
 
-`commandInstance` is the instance of the command, that will be explained soon, and `this` is the command owner, must be a non-`null` reference.
+KWCommands is a command line parsing and interface, designed not only for Java applications, but also for games (more with Minecraft in mind, but can be used in any kind of game).
 
+## Commands
 
-###### Find command and get command
+Commands are represented by `Command` class, the command class can be constructed by direct invocation of `Command` constructor, using `CommandBuilder`, using [KWCommands Kotlin DSL](https://github.com/JonathanxD/KWCommands/wiki/Kotlin-DSL), or using [Reflection](https://github.com/JonathanxD/KWCommands/wiki/Reflection).
 
-There are two types of command "query" functions, `findCommand` and `getCommand`.
+## Arguments
 
-- `findCommand`
-  - Finds the command in registered commands or in sub-commands
+Arguments are strongly-type, validated and transformed during parsing (yes, during parsing). Arguments of boolean type is treated as options.
 
-- `getCommand`
-  - Finds the command only in registered commands.
-  
-There is a variant of `getCommand` that accepts `String[] path`, this finds command based on a path, which the first element of path is the main command, the second is the sub-command of main command, the third is the sub-command of the last command found (sub-command of sub-command of main command), and so on.
+### ArgumentType (1.3 milestone)
 
+As said before, Arguments are strongly-typed, and types used in arguments are instances of `ArgumentType`. ArgumentType was introduced to make `Completation` viable for [List](https://github.com/JonathanxD/KWCommands/wiki/ArgumentTypes#List) and [Map](https://github.com/JonathanxD/KWCommands/wiki/ArgumentTypes#Map), also to make validation and transformation easy and simple.
 
-## Command processor
+### Input
 
-Command processor is responsible to transform command string list into command instances, and to sending these instances to `handlers` and `processors`.
+Input is the base value that describes a *input value* in the *input command string*. The *input value* is commonly a `String` represented by `SingleInput`, but can be also a *list of input value* or a *list of input value pair* represented by `ListInput` and `MapInput` respectively.
 
+### Validator
 
-###### Process
+Validator validates the *input value* before it go to *Transformation*, invalid elements are represented by `ValidatedElement` class, which holds invalidated *input value*, the validator that made the validation, a [Translatable](https://github.com/JonathanxD/JwIUtils/wiki/Translation) text describing why the value is invalid, valid `InputType`s (or since 1.3, the `ArgumentType`).
 
-Process command string and transform into a list of processed command instances.
+### Transformer
 
-```java
-processor.process(Collections3.listOf("c", "v"), null)
-```
+Converts the *input value* into strong-typed value.
 
-Where the first argument is the command string list, and the second argument is the owner of the commands, if `null`, then processor will ignore command owner, if defined to an instance, the processor will only match commands that was registered with the same *reference* provided to `process`. You may also prefer `processWithOwnerFunction` that allows a function to be used to determine command owner based on
+### Possibilities
 
-###### Handle
+Returns all possibles values for the input, there are not rules to how to return these values because in 1.2, they only interface with user, which can easily understand what to do. There are rules only in 1.3, because of the `Completion` system, but all provided classes follow these rules, you don't need to care about them.
 
-Handle processed command instances and dispatch them to `handlers` and `processors`. Also checks requirements.
+## Handler
 
-```java
-processor.handle(process, InformationProvidersVoid.INSTANCE);
-```
+Handles the command dispatch, can also by `ArgumentHandler` to handle argument values (used by reflection to set fields).
 
-Where first argument is the list of processed commands, and the second argument is the information manager, atm we will use a void manager (a manager that does literally nothing).
+## CommandParser
+
+Parses, validates and transform commands and arguments into *Containers* that can be thus dispatched at any time.
+
+## CommandManager
+
+Manages super commands (children commands should be registered in super commands).
+
+## CommandDispatcher
+
+Dispatches commands, manages interception and post-dispatch handlers.
+
+## ReflectionEnvironment
+
+Creates commands from java classes (and instances), also manages `ArgumentTypes` to be used to create strong-typed arguments.
+
+## Printer
+
+Wrapper class that interfaces to a real printer (such as `System.out` and `System.err`).
+
+## HelpInfoHandler
+
+A simple handler of `ParseFail` and `CommandResult` to print help.
+
+## AIO
+
+All-in-one: Unifies common used instances and important parts to register, parse and dispatch commands.
+
+# Next
+
+[KWCommands in practice](https://github.com/JonathanxD/KWCommands/wiki/KWCommands-in-practice).
