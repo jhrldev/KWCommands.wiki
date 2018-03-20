@@ -4,7 +4,7 @@ Simple command:
 
 ```java
 Command command = Command.builder()
-        .name(CommandName.name("play"))
+        .name("play")
         .description("Play a music on instrument")
         .handler((commandContainer, informationProviders, resultHandler) -> {
                 System.out.println("...");
@@ -18,7 +18,7 @@ Let register and test it:
 ```java
 CommandProcessor processor = Processors.createCommonProcessor();
 Command command = Command.builder()
-        .name(CommandName.name("play"))
+        .name("play")
         .description("Play a music on instrument")
         .handler((commandContainer, informationProviders, resultHandler) -> {
             System.out.println("...");
@@ -40,13 +40,13 @@ You can also provide aliases for the command through `alias` function.
 
 ```java
 Command command = Command.builder()
-        .name(CommandName.name("play"))
+        .name("play")
         .description("Play a music on instrument")
         .handler((commandContainer, informationProviders, resultHandler) -> {
             System.out.println("...");
             return Unit.INSTANCE;
         })
-        .addArgument(Argument.<Music>builder()
+        .addArgument(Argument.<SingleInput, Music>builder()
                 .id("music")
                 .type(TypeInfo.of(Music.class))
                 .validator(new EnumValidator<>(Music.class))
@@ -123,23 +123,4 @@ Because that lambdas can not be used with generic methods, the `InformationProvi
 
 ## Requirements
 
-Requirements are conditions that must be met, and only if they are met, command is dispatched. Requirements depends on `Information`, and have a `RequirementTester` that tests `required value` against `information value`, and returns true if the `Requirement` is met.
-
-Simple requirement example:
-
-```java
-final Information.Id LIST_INFO_ID = new Information.Id(List.class, new String[]{"list"});
-final TypeInfo<List<String>> LIST_INFO_TYPE = new AbstractTypeInfo<List<String>>() {};
-
-RequirementTester<List<String>, Boolean> tester = (requirement, information) ->
-        information.getValue().isEmpty() == requirement.getRequired();
-
-Requirement<List<String>, Boolean> req = new Requirement<>(false, LIST_INFO_ID, LIST_INFO_TYPE,
-        TypeInfo.of(Boolean.TYPE), tester);
-```
-
-You can specify requirements on constructor of `Command` and `Argument` or using `addRequirement` function of `Builder`. Remember that `Information` must be provided/registered or command will not be dispatched.
-
-## Result
-
-Result is the class used to store result of command handling, this include missing information and unsatisfied requirements, the `Result` instance is returned by the `handle` function of `CommandProcessor`.
+Requirements are conditions that must be met, and only if they are met, command is dispatched. Requirements depends on `Information`, and have a `RequirementTester` that tests `required value` against `information value`, and returns true if the 
