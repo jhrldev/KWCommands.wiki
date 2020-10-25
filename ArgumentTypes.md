@@ -207,3 +207,199 @@ public class User {
 ```
 
 Yes, you could use `ComplexArgumentType`, but it will not allow you to take advantage of all features of KWCommands, such as error handling and command completion, so lets implement our own ArgumentType to translate this.
+
+User2 class
+```java
+public class User2 {
+    private final String name;
+    private final String email;
+    private final int age;
+
+    public User2(String name, String email, int age) {
+        this.name = name;
+        this.email = email;
+        this.age = age;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public int getAge() {
+        return age;
+    }
+}
+```
+
+ArgumentType class
+```java
+public class UserArgumentType extends ArgumentType<MapInput, User2> {
+
+    private final UserArgumentParser userArgumentParser = new UserArgumentParser(this);
+
+    public UserArgumentType(@Nullable User2 defaultValue) {
+        super(defaultValue, MapInputType.INSTANCE, TypeInfo.of(User2.class));
+    }
+
+    @NotNull
+    @Override
+    public ArgumentParser<MapInput, User2> getParser() {
+        return this.userArgumentParser;
+    }
+
+    @NotNull
+    @Override
+    // Possibilities of completion for this Argument
+    public Possibilities getPossibilities() {
+        List<Pair<? extends Input, ? extends Input>> inputs = Arrays.asList(
+                new Pair<>(new SingleInput("name"), new SingleInput("")),
+                new Pair<>(new SingleInput("email"), new SingleInput("")),
+                new Pair<>(new SingleInput("age"), new SingleInput(""))
+        );
+
+        MapInput mapInput = new MapInput(inputs);
+        return () -> Collections.singletonList(mapInput);
+    }
+
+    @NotNull
+    @Override
+    // Gets the type of list element at position i
+    public ArgumentType<?, ?> getListType(int i) {
+        return CommonArgTypesKt.getStringArgumentType();
+    }
+
+    @NotNull
+    @Override
+    // Gets the type of map key at position i
+    public ArgumentType<?, ?> getMapKeyType(int i) {
+        return CommonArgTypesKt.getStringArgumentType();
+    }
+
+    @NotNull
+    @Override
+    // Gets the type of map value at position i
+    public ArgumentType<?, ?> getMapValueType(int i) {
+        if (i == 2) {
+            return CommonArgTypesKt.getIntArgumentType();
+        } else {
+            return CommonArgTypesKt.getStringArgumentType();
+        }
+    }
+
+    @Override
+    // Whether there is a type at position i
+    public boolean hasType(int i) {
+        return i > 0 && i < 3;
+    }
+}
+```
+
+ArgumentParser class
+```java
+public class UserArgumentParser implements ArgumentParser<MapInput, User2> {
+
+    private final ArgumentType<MapInput, User2> argumentType;
+
+    public UserArgumentParser(ArgumentType<MapInput, User2> argumentType) {
+        this.argumentType = argumentType;
+    }
+
+    @NotNull
+    @Override
+    public ValueOrValidation<User2> parse(@NotNull MapInput mapInput,
+                                          @NotNull ValueOrValidationFactory valueOrValidationFactory) {
+        List<InvalidElement> invalids = new ArrayList<>();
+        String name = null;
+        String email = null;
+        int age = -1;
+
+        for (Pair<Input, Input> kvPair : mapInput.getInput()) {
+            Input key = kvPair.getFirst();
+            Input value = kvPair.getSecond();
+
+            if (!(key instanceof SingleInput)) {
+                invalids.add(new InvalidElement(key, this.argumentType, this));
+            }
+            if (!(value instanceof SingleInput)) {
+                invalids.add(new InvalidElement(value, this.argumentType, this));
+            }
+
+            if (!key.getContent().equals("name") && !key.getContent().equals("email") && !key.getContent().equals("age")) {
+                invalids.add(new InvalidElement(key, this.argumentType, this));
+            }
+
+            if (key.getContent().equals("name")) {
+                name = value.toInputString();
+            }
+
+            if (key.getContent().equals("email")) {
+                email = value.toInputString();
+            }
+
+            if (key.getContent().equals("age")) {
+                if (value.getContent().matches("\\d+")) {
+                    age = Integer.parseInt(value.toInputString());
+                } else {
+                    invalids.add(new InvalidElement(value, this.argumentType, this));
+                }
+            }
+
+        }
+
+        if (invalids.isEmpty()) {
+            return valueOrValidationFactory.value(new User2(name, email, age));
+        } else {
+            return valueOrValidationFactory.invalid(new Validation(invalids));
+        }
+    }
+}
+```
+
+Test
+```java
+public class KwDocsCustomArgType {
+
+    public static void main(String[] args) {
+        CommandProcessor processor = Processors.createCommonProcessor();
+        Command command = Command.builder()
+                .name("register")
+                .addAlias("reg")
+                .description(Text.of("Register user"))
+                .staticArguments()
+                .addArgument(Argument.builder()
+                        .name("user")
+                        .argumentType(
+                                new UserArgumentType(null)
+                        )
+                        .build()
+                )
+                .build()
+                .handler((commandContainer, informationProviders, resultHandler) -> {
+                    User2 user = commandContainer.<User2>getArgumentValue("user");
+                    System.out.printf("Registered user '%s' (email: '%s') age: '%s'%n", user.getName(), user.getEmail(), user.getAge());
+                    return Unit.INSTANCE;
+                })
+                .build();
+
+
+        processor.getCommandManager().registerCommand(command, new KwDocsCustomArgType());
+
+        processor.parseAndDispatch("register {name='H', email='test', age=5}", null, InformationProvidersVoid.INSTANCE);
+
+    }
+
+}
+```
+
+Output: `Registered user 'H' (email: 'test') age: '5'`.
+
+
+As you can see, custom ArgumentTypes are not hard to implement, but you need to take care when implementing them.
+
+## Inputs
+
+To understand more about `Input`, take a look [here](https://github.com/JonathanxD/KWCommands/wiki/Inputs)
