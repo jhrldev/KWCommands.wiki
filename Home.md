@@ -1,4 +1,4 @@
-KWCommands is a full feature Command Parsing and Dispatch library.
+KWCommands is a full featured Command Parsing and Dispatch library.
 
 ## Add to your project
 
