@@ -1,1 +1,1 @@
-Read [Basics #Information](https://github.com/JonathanxD/KWCommands/wiki/Basics#information) and [Basics #Requirements](https://github.com/JonathanxD/KWCommands/wiki/Basics#requirements).
+## Read [Basics #Information](https://github.com/JonathanxD/KWCommands/wiki/Basics#information) and [Basics #Requirements](https://github.com/JonathanxD/KWCommands/wiki/Basics#requirements).
