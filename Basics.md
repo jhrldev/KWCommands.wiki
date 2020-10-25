@@ -50,7 +50,7 @@ Command command = Command.builder()
 
 ## Arguments
 
-Arguments are values provided to command to change his behavior or to provide additional and important information for command handling. There are various bultin types of argument parsers, such as: Enum, String, Int and Double, also there are various argument types that could be configured, such as: SingleArgumentType, ListArgumentType, MapArgumentType, and even your own ArgumentType, also you could even define the argument configuration provider, which there is only one builtin provider: StaticListArguments.
+Arguments are values provided to command to change its behavior or to provide additional and/or important information for command handling. There are various bultin types of argument parsers, such as: Enum, String, Int and Double, also there are various argument types that could be configured, such as: SingleArgumentType, ListArgumentType, MapArgumentType, and even your own ArgumentType, also you could even define the argument configuration provider, which there is only one builtin provider: StaticListArguments.
 
 ### Static arguments
 
