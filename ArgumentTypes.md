@@ -282,7 +282,7 @@ public class UserArgumentType extends ArgumentType<MapInput, User2> {
     @NotNull
     @Override
     // Gets the type of map value at position i
-    public ArgumentType<?, ?> getMapValueType(int i) {
+    public ArgumentType<?, ?> getMapValueType(@NotNull Input key, int i) {
         if (i == 2) {
             return CommonArgTypesKt.getIntArgumentType();
         } else {
