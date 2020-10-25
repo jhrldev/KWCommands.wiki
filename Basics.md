@@ -1,4 +1,4 @@
-Creating commands is KWCommands is very simples, you could either use Java/Kotlin API or JSON files.
+Creating commands is KWCommands is very simple, you could either use Java/Kotlin API or JSON files.
 
 # Java/Kotlin API
 
