@@ -268,14 +268,14 @@ public class UserArgumentType extends ArgumentType<MapInput, User2> {
     @NotNull
     @Override
     // Gets the type of list element at position i
-    public ArgumentType<?, ?> getListType(int i) {
+    public ArgumentType<?, ?> getListType(@NotNull List<? extends Input> parsedInputs, int i) {
         return CommonArgTypesKt.getStringArgumentType();
     }
 
     @NotNull
     @Override
     // Gets the type of map key at position i
-    public ArgumentType<?, ?> getMapKeyType(int i) {
+    public ArgumentType<?, ?> getMapKeyType(@NotNull List<? extends Pair<? extends Input, ? extends Input>> parsedPairs, int i) {
         return CommonArgTypesKt.getStringArgumentType();
     }
 
@@ -293,7 +293,7 @@ public class UserArgumentType extends ArgumentType<MapInput, User2> {
     @Override
     // Whether there is a type at position i
     public boolean hasType(int i) {
-        return i > 0 && i < 3;
+        return i >= 0 && i < 3;
     }
 }
 ```
