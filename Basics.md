@@ -180,7 +180,7 @@ public class KwDocs {
 }
 ```
 
-Note that it is a bit unsafe, if we don't provide the information? This will raise a **NullPointerException**, which is not desirable, to avoid this, register the information as required, this will enforce that the command handler will never be executed if the information is not provided, and return the correct error for the execution, which could be treated later. See the code below with the information registered as required:
+Note that it is a bit unsafe, what if we don't provide the information? This will raise a **NullPointerException**, which is not desirable, to avoid this, register the information as required, this will enforce that the command handler will never be executed if the information is not provided, and return the correct error for the execution, which could be treated later. See the code below with the information registered as required:
 
 ```java
 public class KwDocs {
