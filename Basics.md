@@ -96,7 +96,7 @@ public enum Music {
 
 Output: `... Song requested: BEAUTIFUL ...`
 
-In this case, we used an Enum argument, which is an argument that only accepts the values of enum as an input, if a value that is not a valid enum is provided, the command parsing will fail. We will explain how to handle erros later.
+In this case, we used an Enum argument, which is an argument that only accepts the values of enum as an input, if a value that is not a valid enum is provided, the command parsing will fail. We will explain how to handle errors later.
 
 ## Information
 
