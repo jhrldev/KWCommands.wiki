@@ -6,4 +6,4 @@ KWCommands binaries are available through [jitpack](https://jitpack.io/#Jonathan
 
 ## Getting Started
 
-Get started by reading the [Basics](https://github.com/JonathanxD/KWCommands/wiki/Basics)
+Get started by reading the [Basics](https://github.com/JonathanxD/KWCommands/wiki/Basics), then take a look into [Argument Types](https://github.com/JonathanxD/KWCommands/wiki/ArgumentTypes), [Inputs](https://github.com/JonathanxD/KWCommands/wiki/Inputs), [Parsing](https://github.com/JonathanxD/KWCommands/wiki/Parsing) in [Completion](https://github.com/JonathanxD/KWCommands/wiki/Command-completion) and then in [Error handling](https://github.com/JonathanxD/KWCommands/wiki/Error-handling-and-helper).
